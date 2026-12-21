@@ -1,70 +1,85 @@
-# AB test
+# A/B testing for product and marketing decisions
 
-Three end-to-end studies of assignment, conversion and the cost of acting on an estimate. Each folder includes a self-contained executed Python notebook, an Excel decision report and a machine-readable results file.
+Should an advertiser buy more reach, a retailer replace its landing page, or a bank change how it contacts customers? These three Python studies trace each decision from the assignment records to the size of the benefit a business would need to justify a change.
 
-## Decisions
+**Start with [the landing page experiment](02-ecommerce/).** It shows how to reconstruct a test with conflicting records and check whether the recommendation survives different cleaning rules.
 
-| Study | Analysis population | Difference in percentage points | 95% interval | Action |
-| --- | ---: | ---: | ---: | --- |
-| [Ad eligibility](01-criteo/Analysis.ipynb) · [Excel](01-criteo/Results.xlsx) | 13,979,592 | +0.115 | +0.108 to +0.122 | Verify costs in a fresh campaign holdout. |
-| [Landing page](02-ecommerce/Analysis.ipynb) · [Excel](02-ecommerce/Results.xlsx) | 290,584 | −0.158 | −0.394 to +0.078 | Keep the old page and fix assignment logging. |
-| [Contact channel](03-bank/Analysis.ipynb) · [Excel](03-bank/Results.xlsx) | 32,191 | +1.498 | −0.431 to +3.428 | Run a randomized pilot before changing channels. |
+## Results at a glance
 
-Intervals for ads and landing pages use independent rows. The bank interval allows dependence within campaign days. The Excel reports also show the independent-row comparison. A percentage point is an absolute change in a rate. All cost and value inputs are illustrative scenarios.
+| Study | Analysis sample | Difference in rates | 95% confidence interval | Recommendation |
+| :--- | ---: | ---: | ---: | :--- |
+| [Criteo ad eligibility](01-criteo/) | 13,979,592 rows | +0.115 pp | +0.108 to +0.122 pp | Measure profit in a fresh holdout |
+| [E-commerce landing page](02-ecommerce/) | 290,584 users | −0.158 pp | −0.394 to +0.078 pp | Keep the old page |
+| [Bank contact channels](03-bank/) | 32,191 records | +1.498 pp | −0.431 to +3.428 pp | Run a randomized pilot |
 
-### Criteo
+Differences are in **percentage points (pp)**. The first two rows compare conversion rates using independent observations. The bank row compares subscription rates using uncertainty clustered by campaign day. Channel choice was observational.
 
-The contrast compares eligibility for ads with control, regardless of exposure. In the released sample 3.60% of the eligible group saw an ad. Comparing reached users with control would mix the impact of advertising with audience selection. The assignment-to-exposure ratio analysis is conditional on unverified instrumental-variable assumptions. Nonuniform subsampling prevents recovery of original campaign ROI. At a hypothetical USD 50 contribution per conversion, the sample implies a break-even cost of USD 1.60 per additionally reached person.
+## What each study shows
 
-CUPED using f9 reduces held-out visit estimator variance by 22.41%. The feature's timing is unverified and adjustment moves the point estimate, so visits remain secondary. Full-file inference covers all rows. Conversion prediction uses a seeded 5% sample of 698,567 rows. A seven-leaf histogram gradient booster leads on validation. Its holdout log loss is 0.01222 against 0.01996 for a constant. File-order instability and missing campaign identifiers limit generalization.
+### 01 · Criteo — Who actually saw an ad?
 
-### E-commerce
+Only **3.60%** of users assigned to ad eligibility saw an ad. Comparing all eligible users with the holdout preserves the assignment comparison. Looking only at people reached would also capture differences in who was likely to see an ad. Criteo pooled studies and changed the sampling rates for privacy, so the released data cannot establish the original campaigns’ return on investment.
 
-The archive contains 294,478 events. Removing 3,893 group–page mismatches and one further repeated matching record retains 290,584 users. First-event and single-record sensitivity analyses point in the same direction. The time-only model selects the constant benchmark. Calendar CUPED provides negligible savings. A projected migration should cover fixed engineering cost using contribution per additional purchase. The lower interval endpoint is negative before any such cost.
+[Executed notebook](01-criteo/Analysis.ipynb) · [Excel results](01-criteo/Results.xlsx) · [JSON results](01-criteo/results.json) · [Adjustment analysis](01-criteo/)
 
-### Bank marketing
+### 02 · E-commerce — Would a new page pay for itself?
 
-The 45,211 records include 13,020 with an unknown channel. Both named channels represent phone calls. The independent-row association has a 95% interval from +0.194 to +2.803 points, which crosses zero after clustering by campaign day. Prior success helps prediction, yet the logistic model predicts 8.90% versus 41.84% observed in the final period. Deployment is vetoed. Recruit across prior-outcome strata for a new test.
+The log contains **3,893 events** where the assigned group and delivered page disagree. Three ways of handling these records give similar estimates. All three confidence intervals include zero, and all exclude the planned gain of 0.50 percentage points. The evidence favors keeping the current page and fixing the assignment logs.
 
-The call-versus-automated-message experiment in the notebook is a labeled simulation. At a hypothetical EUR 2.40 cost premium and EUR 93.08 present value per additional subscriber, calls require a gain above 2.58 percentage points to break even. The historical file has no automated-message arm.
+[Executed notebook](02-ecommerce/Analysis.ipynb) · [Excel results](02-ecommerce/Results.xlsx) · [JSON results](02-ecommerce/results.json) · [Cleaning comparison](02-ecommerce/)
 
-## Planning assumptions
+### 03 · Bank marketing — How much does the campaign day matter?
 
-The normal approximation uses a two-sided 5% significance level, 80% power, a pooled null variance and separate alternative variances. Targets are planning choices for new studies. They exclude attrition, multiplicity and clustering inflation.
+The estimated subscription gap is **+1.498 percentage points** under either calculation below. Allowing customers contacted on the same day to share campaign conditions widens the interval enough to include zero. The data also lack random assignment, so a channel switch needs a prospective test.
 
-| Outcome | Baseline | Target gain, points | Planned variant share | Minimum total | MDE at available N, points |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Ad conversion | 0.20% | 0.020 | 85% | 3,267,168 | 0.00952 |
-| Web conversion | 12% | 0.50 | 50% | 134,991 | 0.340 |
-| Subscription | 13% | 1.00 | 50% | 36,660 | 1.068 |
+![A 1.498-point subscription gap has a 95% interval of 0.194 to 2.803 points under independence and −0.431 to 3.428 points with day clustering.](03-bank/intervals.png)
 
-At 92,459 eligible web users per week, the target takes 1.46 weeks. Use two complete weeks and allow time for outcomes to mature. The 85% Criteo ratio is a rounded release statistic. The 50% web split is an assumption. The bank ratio measures channel mix only.
+[Executed notebook](03-bank/Analysis.ipynb) · [Excel results](03-bank/Results.xlsx) · [JSON results](03-bank/results.json) · [Pilot design](03-bank/)
 
-## Run and verify
+## Analytical approach
 
-Use Python 3.12 with a fresh environment. The committed notebooks include all outputs and charts. For a new run, execute these commands from the repository root with that environment active.
+- **Audit the cohort.** Verify archive checksums and schemas, reconcile exclusions, inspect exposure and check sample ratios against explicit reference shares.
+- **Estimate the difference.** Report absolute changes and two-sided 95% intervals. Evaluate sensitivity to duplicate handling, calendar-day dependence and covariate adjustment (CUPED).
+- **Plan the next test.** Calculate sample size at 80% power and 5% significance. Compare plausible gains with break-even costs. Every cost and margin is an illustrative assumption.
+- **Check prediction separately.** Compare a constant rate, logistic regression and histogram gradient boosting on fixed partitions. Evaluate the selected model on held-out data using log loss, calibration, prediction-set coverage and the worst 1% of losses.
+
+<details>
+<summary><strong>Sample sizes and planning assumptions</strong></summary>
+
+| Outcome | Baseline | Target gain | Variant share | Required total | Detectable gain at available sample size |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Ad conversion | 0.20% | 0.020 pp | 85% | 3,267,168 | 0.0095 pp |
+| Web conversion | 12% | 0.50 pp | 50% | 134,991 | 0.340 pp |
+| Subscription | 13% | 1.00 pp | 50% | 36,660 | 1.068 pp |
+
+These are prospective designs. The normal approximation uses a pooled null variance and separate alternative variances. The totals assume independent observations and complete follow-up. The 85% Criteo share comes from rounded release statistics. The web split is assumed, and the bank split applies to a proposed trial.
+
+</details>
+
+## Reproduce the analysis
+
+The notebooks contain the executed code, figures and results. Each project folder also includes a short report, a chart, an Excel workbook and the underlying JSON. In Excel, edit `Decision!G17` to explore a different minimum acceptable gain in percentage points.
+
+Use Python 3.12 in a fresh virtual environment. From the repository root, run the following commands.
 
 ```bash
 python -m pip install -r requirements.txt
 python run.py
-python -m unittest discover -s tests -v
+python tools/figures.py
 ```
 
-To run one study use `python run.py 02-ecommerce`. The regression checks also read the other two committed results. To work interactively, run each notebook from its own directory in a Python 3 kernel. Code in the collapsed helper cells is part of the analysis. No raw data goes to GitHub.
+- **One study** — Run `python run.py 02-ecommerce` or substitute another folder name. The runner executes the notebook and checks the results across all three folders.
+- **Tests only** — Run `python -m unittest discover -s tests -v`. The [regression suite](tests/test_studies.py) checks sample counts, intervals, power, CUPED, model selection and notebook execution against the pinned releases.
+- **Data cache** — The first run downloads the archives and creates local Parquet files. The Criteo archive is about 311 MB. Set `AB_DATA` to an absolute directory to share a cache. Raw data stay outside version control.
+- **Excel export** — The committed workbooks open independently. Rebuilding them with `node tools/books.mjs .` requires Node.js, Python and the `@oai/artifact-tool` package. The Python analysis and chart scripts run without that package.
 
-- First execution downloads the source archives and checks SHA-256 before analysis. The cache defaults to each study's data directory. An absolute `AB_DATA` path can be used for a shared cache. The Criteo download is about 311 MB. The streaming reader builds a compressed Parquet cache, checks counts and verifies the Parquet digest on reuse.
-- If an endpoint changes or returns a login page, obtain the pinned archive from the linked source, put it at the cache filename below and rerun. Avoid silently substituting another release. SHA-256 values for the two smaller archives fingerprint the downloaded versions.
-- Models use structural or chronological training, validation and test partitions. Training supplies the CUPED coefficient. A separate part of validation calibrates class-conditional conformal sets. Test results, permutation diagnostics and tail losses are descriptive. No deployment decision follows from predictive discrimination alone.
-- Excel reports are snapshots generated from results.json. Change the minimum acceptable gain in **Decision!G17** in percentage points to explore thresholds. To regenerate them after a Python run, use `node tools/books.mjs .` with Node.js, `@oai/artifact-tool` available on the Node module path and Python on PATH. The optional `PYTHON` environment variable selects the Python executable. The analytical pipeline works independently of this Excel export dependency.
-- Tests reconcile source counts, group rates, confidence bounds, assignment ratios, power inversion, outcome-specific CUPED checks, prediction-set identities and completed notebook outputs. The fixed reference checks apply to the listed releases. Small numerical differences are possible across math libraries.
+## Data sources and attribution
 
-## Data and attribution
+| Dataset | Source and terms | Local archive |
+| :--- | :--- | :--- |
+| Criteo Uplift v2.1 | [Diemert, Betlei, Renaudin & Amini, AdKDD 2018](https://huggingface.co/datasets/criteo/criteo-uplift) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | `criteo-uplift-v2.1.csv.gz` |
+| A/B testing | [Zhang Luyuan, Kaggle](https://www.kaggle.com/datasets/zhangluyuan/ab-testing) · See the dataset terms | `ecommerce.zip` |
+| Bank Marketing | [Moro, Cortez & Rita, UCI](https://doi.org/10.24432/C5K306) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | `bank.zip` |
 
-| Source | Cache file | SHA-256 |
-| --- | --- | --- |
-| [Criteo Uplift v2.1](https://huggingface.co/datasets/criteo/criteo-uplift) | criteo-uplift-v2.1.csv.gz | `2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc` |
-| [Zhang Luyuan, A/B testing](https://www.kaggle.com/datasets/zhangluyuan/ab-testing) | ecommerce.zip | `d84e50d67ef664856a89d3287190730c5f828faa3de5bccaba7b2c94469697d3` |
-| [UCI Bank Marketing](https://doi.org/10.24432/C5K306) | bank.zip | `e0bf5f5de5b846e2f18e9d90606637267d46dfa260e0f17bb12e605db5efbeb4` |
-
-Criteo data are credited to Eustache Diemert, Artem Betlei, Christophe Renaudin and Massih-Reza Amini, *A Large Scale Benchmark for Uplift Modeling*, AdKDD 2018. The release carries [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Bank Marketing is credited to Sérgio Moro, Paulo Cortez and Paulo Rita through UCI under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Consult the respective source terms before reuse. Cleaning, splits, calculations and simulated outcomes are documented in each notebook.
+The notebooks document the transformations, the original archive SHA-256 digests and the bank simulation. If an endpoint requires a login, place the matching archive in the cache under the filename above. The checksum check prevents silently substituting a different release.
 
