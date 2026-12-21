@@ -1,0 +1,352 @@
+{
+  "title": "E-commerce | Landing page conversion",
+  "source": "https://www.kaggle.com/datasets/zhangluyuan/ab-testing",
+  "raw_n": 294478,
+  "decision": "Keep the old page. Repair assignment logging.",
+  "caveat": "Conflicting assignments limit causal interpretation. The interval includes zero.",
+  "effect": {
+    "n0": 145274,
+    "y0": 17489,
+    "n1": 145310,
+    "y1": 17264,
+    "p0": 0.1203863045004612,
+    "p1": 0.11880806551510564,
+    "diff": -0.0015782389853555567,
+    "se": 0.0012039105199430048,
+    "lo": -0.003937860245052736,
+    "hi": 0.0007813822743416229,
+    "p": 0.18988237758848636,
+    "relative": -0.01310978845894809
+  },
+  "srm": {
+    "expected": 0.5,
+    "observed": 0.5000619442226688,
+    "chi2": 0.004459984032155934,
+    "p": 0.9467543681597944
+  },
+  "plan": {
+    "p0": 0.12,
+    "delta": 0.005,
+    "share": 0.5,
+    "total_n": 134991,
+    "mde": 0.0033982994540891582,
+    "n_available": 290584,
+    "weeks": 1.4600080928889199
+  },
+  "cuped": {
+    "feature": "hour_cos",
+    "outcome": "conversion",
+    "n": 58117,
+    "train_r": -0.002592103876990243,
+    "theta": -0.001189057032750797,
+    "raw": -0.002432949215694591,
+    "adjusted": -0.0024310575950439034,
+    "raw_se": 0.0026977542304174864,
+    "adjusted_se": 0.0026977465837940777,
+    "reduction": 5.668872639086331e-06,
+    "raw_lo": -0.007720450346453435,
+    "raw_hi": 0.002854551915064253,
+    "adjusted_lo": -0.007718543738696263,
+    "adjusted_hi": 0.002856428548608456
+  },
+  "model": {
+    "selected": "Constant",
+    "train_n": 174350,
+    "selection_n": 29059,
+    "calibration_n": 29058,
+    "test_n": 58117,
+    "train_prevalence": 0.11876684829366217,
+    "prevalence": 0.12018858509558304,
+    "mean_prediction": 0.11876684829366213,
+    "test_log_loss": 0.3673101890113092,
+    "baseline_log_loss": 0.3673101890113092,
+    "test_brier": 0.10574531044383881,
+    "test_auc": 0.5,
+    "test_ap": 0.12018858509558304,
+    "mean_deviance": 0.7346203780226184,
+    "residual_mean": 0.0014217368019208906,
+    "residual_sd": 0.3251819323214388,
+    "loss_es_99": 2.1305929657637726,
+    "calibration_bins": [
+      {
+        "n": 58117,
+        "prevalence": 0.12018858509558304,
+        "mean_prediction": 0.11876684829366213,
+        "residual_mean": 0.0014217368019208906,
+        "residual_sd": 0.3251819323214388,
+        "log_loss": 0.3673101890113092
+      }
+    ],
+    "stability": [
+      {
+        "n": 14530,
+        "prevalence": 0.11686166551961459,
+        "mean_prediction": 0.11876684829366214,
+        "residual_mean": -0.0019051827740475668,
+        "residual_sd": 0.32125537606645016,
+        "log_loss": 0.3606425101331225
+      },
+      {
+        "n": 14529,
+        "prevalence": 0.12003579048798954,
+        "mean_prediction": 0.11876684829366216,
+        "residual_mean": 0.0012689421943273803,
+        "residual_sd": 0.3250033838130198,
+        "log_loss": 0.3670039641824582
+      },
+      {
+        "n": 14529,
+        "prevalence": 0.12258242136416822,
+        "mean_prediction": 0.11876684829366216,
+        "residual_mean": 0.0038155730705060576,
+        "residual_sd": 0.3279572705958289,
+        "log_loss": 0.3721078197208633
+      },
+      {
+        "n": 14529,
+        "prevalence": 0.1212746919953197,
+        "mean_prediction": 0.11876684829366216,
+        "residual_mean": 0.0025078437016575477,
+        "residual_sd": 0.32644622999317985,
+        "log_loss": 0.36948692093087143
+      }
+    ],
+    "conformal": {
+      "target": 0.9,
+      "calibration_n_0": 25554,
+      "threshold_0": 0.11876684829366217,
+      "coverage_0": 1.0,
+      "calibration_n_1": 3504,
+      "threshold_1": 0.8812331517063379,
+      "coverage_1": 1.0,
+      "coverage": 1.0,
+      "mean_set_size": 2.0,
+      "both_rate": 1.0,
+      "empty_rate": 0.0
+    },
+    "permutation_importance": [
+      {
+        "feature": "hour_sin",
+        "n": 29059,
+        "log_loss_increase": 0.0,
+        "shuffle_sd": 0.0
+      },
+      {
+        "feature": "hour_cos",
+        "n": 29059,
+        "log_loss_increase": 0.0,
+        "shuffle_sd": 0.0
+      },
+      {
+        "feature": "weekday_sin",
+        "n": 29059,
+        "log_loss_increase": 0.0,
+        "shuffle_sd": 0.0
+      },
+      {
+        "feature": "weekday_cos",
+        "n": 29059,
+        "log_loss_increase": 0.0,
+        "shuffle_sd": 0.0
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "model": "Constant",
+      "val_log_loss": 0.37175452214054316,
+      "gap_to_best": 0.0,
+      "paired_se": 0.0,
+      "selected": true
+    },
+    {
+      "model": "Logistic",
+      "val_log_loss": 0.3717716772315793,
+      "gap_to_best": 1.7155091036192474e-05,
+      "paired_se": 1.6345624408128044e-05,
+      "selected": false
+    },
+    {
+      "model": "HGB 7 leaves",
+      "val_log_loss": 0.3718098518482907,
+      "gap_to_best": 5.5329707747564214e-05,
+      "paired_se": 9.228553516415171e-05,
+      "selected": false
+    },
+    {
+      "model": "HGB 15 leaves",
+      "val_log_loss": 0.37196736951397485,
+      "gap_to_best": 0.00021284737343173552,
+      "paired_se": 0.00015289827672831854,
+      "selected": false
+    }
+  ],
+  "audit": {
+    "raw_rows": 294478,
+    "missing_cells": 0,
+    "exact_duplicates": 0,
+    "unique_users": 290584,
+    "repeated_users": 3894,
+    "extra_rows": 3894,
+    "conflicting_assignments": 1895,
+    "conflicting_pages": 1998,
+    "conflicting_outcomes": 864,
+    "mismatches": 3893,
+    "control_new": 1928,
+    "treatment_old": 1965,
+    "matched_repeats": 1,
+    "clean_rows": 290584,
+    "users_without_match": 0,
+    "start": "2017-01-02 13:42:05.378582",
+    "end": "2017-01-24 13:41:54.460509",
+    "elapsed_days": 21.999873633414353,
+    "raw_control_n": 147202,
+    "raw_control_events": 17723,
+    "raw_treatment_n": 147276,
+    "raw_treatment_events": 17514,
+    "first_control_n": 145294,
+    "first_control_events": 17496,
+    "first_treatment_n": 145290,
+    "first_treatment_events": 17265,
+    "single_control_n": 143293,
+    "single_control_events": 17220,
+    "single_treatment_n": 143397,
+    "single_treatment_events": 17025,
+    "clean_control_n": 145274,
+    "clean_control_events": 17489,
+    "clean_treatment_n": 145310,
+    "clean_treatment_events": 17264
+  },
+  "partitions": {
+    "Train": {
+      "n0": 87041,
+      "y0": 10409,
+      "n1": 87309,
+      "y1": 10298,
+      "p0": 0.11958732091772843,
+      "p1": 0.11794889415753244,
+      "diff": -0.0016384267601959879,
+      "se": 0.0015495841083046475,
+      "lo": -0.004675555803488711,
+      "hi": 0.0013987022830967357,
+      "p": 0.2903595356369958,
+      "relative": -0.013700672844098278
+    },
+    "Validation": {
+      "n0": 29115,
+      "y0": 3545,
+      "n1": 29002,
+      "y1": 3516,
+      "p0": 0.12175854370599347,
+      "p1": 0.12123301841252328,
+      "diff": -0.0005255252934701915,
+      "se": 0.0027103839675937185,
+      "lo": -0.005837780254228657,
+      "hi": 0.004786729667288274,
+      "p": 0.8462594294743262,
+      "relative": -0.004316126634523167
+    },
+    "Test": {
+      "n0": 29118,
+      "y0": 3535,
+      "n1": 28999,
+      "y1": 3450,
+      "p0": 0.12140256885775122,
+      "p1": 0.11896961964205663,
+      "diff": -0.002432949215694591,
+      "se": 0.0026977078110946144,
+      "lo": -0.007720359366252419,
+      "hi": 0.002854460934863237,
+      "p": 0.36713233533022127,
+      "relative": -0.02004034378008348
+    }
+  },
+  "scenarios": [
+    {
+      "fixed_cost": 0,
+      "break_even_lift": 0.0,
+      "net": -47347.1695606667,
+      "lower": -118135.8073515821,
+      "upper": 23441.4682302487
+    },
+    {
+      "fixed_cost": 10000,
+      "break_even_lift": 0.0003333333,
+      "net": -57347.1695606667,
+      "lower": -128135.8073515821,
+      "upper": 13441.4682302487
+    },
+    {
+      "fixed_cost": 25000,
+      "break_even_lift": 0.0008333333,
+      "net": -72347.1695606667,
+      "lower": -143135.8073515821,
+      "upper": -1558.5317697513
+    },
+    {
+      "fixed_cost": 50000,
+      "break_even_lift": 0.0016666667,
+      "net": -97347.1695606667,
+      "lower": -168135.8073515821,
+      "upper": -26558.5317697513
+    }
+  ],
+  "sensitivity": {
+    "raw": {
+      "n0": 147202,
+      "n1": 147276,
+      "srm_p": 0.8915321515063552
+    },
+    "first": {
+      "n0": 145294,
+      "n1": 145290,
+      "srm_p": 0.9940794750111225,
+      "y0": 17496,
+      "y1": 17265,
+      "p0": 0.12041791126956378,
+      "p1": 0.11883130291141854,
+      "diff": -0.001586608358145239,
+      "se": 0.001204029262023568,
+      "lo": -0.003946462348043772,
+      "hi": 0.0007732456317532939,
+      "p": 0.18758768497206935,
+      "relative": -0.01317585018223333
+    },
+    "single": {
+      "n0": 143293,
+      "n1": 143397,
+      "srm_p": 0.8459920267710567,
+      "y0": 17220,
+      "y1": 17025,
+      "p0": 0.12017335110577627,
+      "p1": 0.11872633318688676,
+      "diff": -0.001447017918889515,
+      "se": 0.0012114149343313957,
+      "lo": -0.003821347560513005,
+      "hi": 0.0009273117227339752,
+      "p": 0.23228799791225163,
+      "relative": -0.01204108819114026
+    },
+    "clean": {
+      "n0": 145274,
+      "n1": 145310,
+      "srm_p": 0.9467543681597944,
+      "y0": 17489,
+      "y1": 17264,
+      "p0": 0.1203863045004612,
+      "p1": 0.11880806551510564,
+      "diff": -0.0015782389853555567,
+      "se": 0.0012039105199430048,
+      "lo": -0.003937860245052736,
+      "hi": 0.0007813822743416229,
+      "p": 0.18988237758848636,
+      "relative": -0.01310978845894809
+    }
+  },
+  "cluster": {
+    "blocks": 23,
+    "se": 0.0011855827439441672,
+    "lo": -0.00403698710779312,
+    "hi": 0.0008805091370820061
+  }
+}

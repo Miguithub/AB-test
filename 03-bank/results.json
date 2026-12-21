@@ -1,0 +1,443 @@
+{
+  "title": "Bank marketing | Contact channels and subscriptions",
+  "source": "https://archive.ics.uci.edu/dataset/222/bank+marketing",
+  "raw_n": 45211,
+  "decision": "Test channels prospectively. Hold deployment.",
+  "caveat": "Channel selection is observational. The day-clustered interval includes zero.",
+  "effect": {
+    "n0": 2906,
+    "y0": 390,
+    "n1": 29285,
+    "y1": 4369,
+    "p0": 0.13420509291121818,
+    "p1": 0.14918900460986853,
+    "diff": 0.014983911698650348,
+    "se": 0.006657218434421806,
+    "lo": 0.0019360033299674843,
+    "hi": 0.028031820067333214,
+    "p": 0.024399688187989373,
+    "relative": 0.11164935229814849
+  },
+  "srm": {
+    "expected": 0.5,
+    "observed": 0.9097263210214035,
+    "chi2": 21616.341244447205,
+    "p": 0.0
+  },
+  "plan": {
+    "p0": 0.13,
+    "delta": 0.01,
+    "share": 0.5,
+    "total_n": 36660,
+    "mde": 0.010682881568030411,
+    "n_available": 32191,
+    "weeks": null
+  },
+  "cuped": {
+    "feature": "balance",
+    "outcome": "subscription",
+    "n": 6223,
+    "train_r": 0.02887199473397741,
+    "theta": 2.4042456943756982e-06,
+    "raw": 0.07898377102581944,
+    "adjusted": 0.08037727908852776,
+    "raw_se": 0.019651835549350002,
+    "adjusted_se": 0.019620915052363744,
+    "reduction": 0.0031443547874719924,
+    "raw_lo": 0.04046688111898952,
+    "raw_hi": 0.11750066093264935,
+    "adjusted_lo": 0.041920992242175,
+    "adjusted_hi": 0.11883356593488054
+  },
+  "model": {
+    "selected": "Logistic",
+    "train_n": 19332,
+    "selection_n": 3318,
+    "calibration_n": 3318,
+    "test_n": 6223,
+    "train_prevalence": 0.07360852472584316,
+    "prevalence": 0.4184476940382452,
+    "mean_prediction": 0.08898481265493043,
+    "test_log_loss": 1.057084723742613,
+    "baseline_log_loss": 1.13619224885718,
+    "test_brier": 0.3412277123598391,
+    "test_auc": 0.635806593804927,
+    "test_ap": 0.5637783289817937,
+    "mean_deviance": 2.114169447485226,
+    "residual_mean": 0.3294628813833148,
+    "residual_sd": 0.4823711456445576,
+    "loss_es_99": 3.9184902303540334,
+    "calibration_bins": [
+      {
+        "n": 623,
+        "prevalence": 0.33226324237560195,
+        "mean_prediction": 0.03043471176861441,
+        "residual_mean": 0.3018285306069875,
+        "residual_sd": 0.4717955022287159,
+        "log_loss": 1.2046748035674768
+      },
+      {
+        "n": 622,
+        "prevalence": 0.28938906752411575,
+        "mean_prediction": 0.04523665164405432,
+        "residual_mean": 0.24415241588006142,
+        "residual_sd": 0.4534053764020803,
+        "log_loss": 0.9286985270171393
+      },
+      {
+        "n": 622,
+        "prevalence": 0.3327974276527331,
+        "mean_prediction": 0.05486289267570286,
+        "residual_mean": 0.27793453497703025,
+        "residual_sd": 0.47118822656117615,
+        "log_loss": 1.0038202248855868
+      },
+      {
+        "n": 622,
+        "prevalence": 0.32315112540192925,
+        "mean_prediction": 0.06478133275724161,
+        "residual_mean": 0.2583697926446877,
+        "residual_sd": 0.46763811370250197,
+        "log_loss": 0.9296251976218831
+      },
+      {
+        "n": 623,
+        "prevalence": 0.36757624398073835,
+        "mean_prediction": 0.07390967219276193,
+        "residual_mean": 0.29366657178797645,
+        "residual_sd": 0.48207838841714085,
+        "log_loss": 1.005780158444261
+      },
+      {
+        "n": 622,
+        "prevalence": 0.3665594855305466,
+        "mean_prediction": 0.082188070507806,
+        "residual_mean": 0.28437141502274066,
+        "residual_sd": 0.48195969972762037,
+        "log_loss": 0.9709660255010236
+      },
+      {
+        "n": 622,
+        "prevalence": 0.3842443729903537,
+        "mean_prediction": 0.08860001475088004,
+        "residual_mean": 0.29564435823947366,
+        "residual_sd": 0.4863820062918655,
+        "log_loss": 0.9882394488808937
+      },
+      {
+        "n": 622,
+        "prevalence": 0.3890675241157556,
+        "mean_prediction": 0.09624793934178233,
+        "residual_mean": 0.2928195847739733,
+        "residual_sd": 0.4876061419988702,
+        "log_loss": 0.9731162208333738
+      },
+      {
+        "n": 622,
+        "prevalence": 0.7090032154340836,
+        "mean_prediction": 0.15033767574654075,
+        "residual_mean": 0.5586655396875428,
+        "residual_sd": 0.4521705131973646,
+        "log_loss": 1.3886542476331514
+      },
+      {
+        "n": 623,
+        "prevalence": 0.6902086677367576,
+        "mean_prediction": 0.2031839338458455,
+        "residual_mean": 0.4870247338909121,
+        "residual_sd": 0.46429232406479,
+        "log_loss": 1.1769249140624876
+      }
+    ],
+    "stability": [
+      {
+        "n": 1556,
+        "prevalence": 0.23136246786632392,
+        "mean_prediction": 0.08048613601093287,
+        "residual_mean": 0.15087633185539107,
+        "residual_sd": 0.415362243239243,
+        "log_loss": 0.630996485597581
+      },
+      {
+        "n": 1556,
+        "prevalence": 0.35411311053984573,
+        "mean_prediction": 0.08735505182729919,
+        "residual_mean": 0.26675805871254654,
+        "residual_sd": 0.47253986259003533,
+        "log_loss": 0.9247538023262638
+      },
+      {
+        "n": 1556,
+        "prevalence": 0.5167095115681234,
+        "mean_prediction": 0.09220238294424248,
+        "residual_mean": 0.42450712862388096,
+        "residual_sd": 0.48833469803614904,
+        "log_loss": 1.2812135885067772
+      },
+      {
+        "n": 1555,
+        "prevalence": 0.5717041800643087,
+        "mean_prediction": 0.09590012412482424,
+        "residual_mean": 0.47580405593948444,
+        "residual_sd": 0.4797657240575317,
+        "log_loss": 1.3915899962213711
+      }
+    ],
+    "conformal": {
+      "target": 0.9,
+      "calibration_n_0": 3056,
+      "threshold_0": 0.08966290480680704,
+      "coverage_0": 0.7587731417518652,
+      "calibration_n_1": 262,
+      "threshold_1": 0.9680735783534641,
+      "coverage_1": 0.956221198156682,
+      "coverage": 0.8413948256467941,
+      "mean_set_size": 1.619315442712518,
+      "both_rate": 0.619315442712518,
+      "empty_rate": 0.0
+    },
+    "permutation_importance": [
+      {
+        "feature": "prior_success",
+        "n": 3318,
+        "log_loss_increase": 0.016530079104602597,
+        "shuffle_sd": 0.0003975786897828387
+      },
+      {
+        "feature": "recency",
+        "n": 3318,
+        "log_loss_increase": 0.01215230730471741,
+        "shuffle_sd": 0.0008410971993522934
+      },
+      {
+        "feature": "log_balance",
+        "n": 3318,
+        "log_loss_increase": 0.005925496240108315,
+        "shuffle_sd": 0.0017027140250210873
+      },
+      {
+        "feature": "prior_contact",
+        "n": 3318,
+        "log_loss_increase": 0.0006942410750484703,
+        "shuffle_sd": 0.00010888045646921327
+      },
+      {
+        "feature": "log_previous",
+        "n": 3318,
+        "log_loss_increase": 0.00039738245170312103,
+        "shuffle_sd": 0.0002316269075787463
+      },
+      {
+        "feature": "age",
+        "n": 3318,
+        "log_loss_increase": -0.0015036543527628954,
+        "shuffle_sd": 0.00023521530158441333
+      }
+    ]
+  },
+  "benchmark": [
+    {
+      "model": "Constant",
+      "val_log_loss": 0.43519615253402094,
+      "gap_to_best": 0.0188487261486506,
+      "paired_se": 0.0042917781196109015,
+      "selected": false
+    },
+    {
+      "model": "Logistic",
+      "val_log_loss": 0.4199701255903165,
+      "gap_to_best": 0.0036226992049461356,
+      "paired_se": 0.004362155050392419,
+      "selected": true
+    },
+    {
+      "model": "HGB 7 leaves",
+      "val_log_loss": 0.4163474263853703,
+      "gap_to_best": 0.0,
+      "paired_se": 0.0,
+      "selected": false
+    },
+    {
+      "model": "HGB 15 leaves",
+      "val_log_loss": 0.4187035451936293,
+      "gap_to_best": 0.002356118808258969,
+      "paired_se": 0.0013616260701044863,
+      "selected": false
+    }
+  ],
+  "audit": {
+    "raw_rows": 45211,
+    "missing_cells": 0,
+    "exact_duplicates": 0,
+    "clean_rows": 32191,
+    "no_prior_contact": 36954,
+    "inconsistent_history": 0,
+    "negative_balances": 3766,
+    "unknown_job": 288,
+    "unknown_education": 1857,
+    "unknown_poutcome": 36959,
+    "cellular_n": 29285,
+    "cellular_events": 4369,
+    "telephone_n": 2906,
+    "telephone_events": 390,
+    "unknown_n": 13020,
+    "unknown_events": 530
+  },
+  "partitions": {
+    "Train": {
+      "n0": 1731,
+      "y0": 130,
+      "n1": 17601,
+      "y1": 1293,
+      "p0": 0.07510109763142692,
+      "p1": 0.07346173512868587,
+      "diff": -0.0016393625027410486,
+      "se": 0.006632853325776539,
+      "lo": -0.014639516135999783,
+      "hi": 0.011360791130517685,
+      "p": 0.8047859784938555,
+      "relative": -0.02182874224803658
+    },
+    "Validation": {
+      "n0": 511,
+      "y0": 29,
+      "n1": 6125,
+      "y1": 703,
+      "p0": 0.05675146771037182,
+      "p1": 0.11477551020408164,
+      "diff": 0.05802404249370982,
+      "se": 0.011015667196291906,
+      "lo": 0.036433731523298374,
+      "hi": 0.07961435346412127,
+      "p": 1.3836148105139153e-07,
+      "relative": 1.0224236453201971
+    },
+    "Test": {
+      "n0": 664,
+      "y0": 231,
+      "n1": 5559,
+      "y1": 2373,
+      "p0": 0.34789156626506024,
+      "p1": 0.4268753372908797,
+      "diff": 0.07898377102581944,
+      "se": 0.01963851817319228,
+      "lo": 0.04049298269662723,
+      "hi": 0.11747455935501164,
+      "p": 5.773537713860343e-05,
+      "relative": 0.22703560156339442
+    }
+  },
+  "scenarios": [
+    {
+      "assumed_gain": 0.0,
+      "gross_pv_per_conversion": 93.0838794899,
+      "incremental_net_per_contact": -2.4,
+      "premium_per_added_subscriber": null
+    },
+    {
+      "assumed_gain": 0.01,
+      "gross_pv_per_conversion": 93.0838794899,
+      "incremental_net_per_contact": -1.4691612051,
+      "premium_per_added_subscriber": 240.0
+    },
+    {
+      "assumed_gain": 0.02,
+      "gross_pv_per_conversion": 93.0838794899,
+      "incremental_net_per_contact": -0.5383224102,
+      "premium_per_added_subscriber": 120.0
+    },
+    {
+      "assumed_gain": 0.03,
+      "gross_pv_per_conversion": 93.0838794899,
+      "incremental_net_per_contact": 0.3925163847,
+      "premium_per_added_subscriber": 80.0
+    },
+    {
+      "assumed_gain": 0.04,
+      "gross_pv_per_conversion": 93.0838794899,
+      "incremental_net_per_contact": 1.3233551796,
+      "premium_per_added_subscriber": 60.0
+    }
+  ],
+  "cluster": {
+    "blocks": 478,
+    "se": 0.00981762261445542,
+    "lo": -0.004307223187961347,
+    "hi": 0.034275046585262044
+  },
+  "simulation": {
+    "true_synthetic_effect": 0.010002795812494176,
+    "simulated_estimate": {
+      "n0": 16096,
+      "y0": 2418,
+      "n1": 16095,
+      "y1": 2487,
+      "p0": 0.15022365805168986,
+      "p1": 0.15452003727865796,
+      "diff": 0.0042963792269681,
+      "se": 0.004005992521346769,
+      "lo": -0.0035552218372083694,
+      "hi": 0.01214798029114457,
+      "p": 0.28350086514900064,
+      "relative": 0.028599884217236783
+    }
+  },
+  "pv": 93.08387948991515,
+  "hurdle": 0.02578319697407992,
+  "segments": [
+    {
+      "fold": 0,
+      "history": "No prior contact",
+      "size": 17132,
+      "mean": 0.07646509455988793
+    },
+    {
+      "fold": 0,
+      "history": "Other prior contact",
+      "size": 2116,
+      "mean": 0.046313799621928164
+    },
+    {
+      "fold": 0,
+      "history": "Prior success",
+      "size": 84,
+      "mean": 0.17857142857142858
+    },
+    {
+      "fold": 1,
+      "history": "No prior contact",
+      "size": 3890,
+      "mean": 0.12596401028277635
+    },
+    {
+      "fold": 1,
+      "history": "Other prior contact",
+      "size": 2582,
+      "mean": 0.06700232378001549
+    },
+    {
+      "fold": 1,
+      "history": "Prior success",
+      "size": 164,
+      "mean": 0.42073170731707316
+    },
+    {
+      "fold": 2,
+      "history": "No prior contact",
+      "size": 2982,
+      "mean": 0.35747820254862506
+    },
+    {
+      "fold": 2,
+      "history": "Other prior contact",
+      "size": 1990,
+      "mean": 0.3251256281407035
+    },
+    {
+      "fold": 2,
+      "history": "Prior success",
+      "size": 1251,
+      "mean": 0.7122302158273381
+    }
+  ]
+}

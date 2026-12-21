@@ -1,0 +1,13 @@
+data/
+*.parquet
+*.csv
+*.csv.gz
+*.zip
+.ipynb_checkpoints/
+*.pyc
+__pycache__/
+.venv/
+node_modules/
+criteo_audit.json
+~$*
+
